@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=Univia%20%C2%B7%20Venus&fontSize=64&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Tu%20malla%20curricular%2C%20por%20fin%20con%20GPS&descAlignY=60&descSize=20" alt="Univia Venus banner" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=Venus&fontSize=64&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Tu%20malla%20curricular%2C%20por%20fin%20con%20GPS&descAlignY=60&descSize=20" alt="Venus banner" width="100%"/>
 
 <a href="https://github.com/">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=7C3AED&center=true&vCenter=true&width=700&lines=Estudia+con+ruta%2C+no+a+ciegas+%F0%9F%A7%AD;Un+tutor+de+IA+que+conoce+tus+s%C3%ADlabos+%F0%9F%A4%96;Practica+con+ex%C3%A1menes+reales+y+c%C3%B3digo+en+vivo+%F0%9F%A7%AA;Hecho+por+estudiantes+de+la+UNI%2C+para+estudiantes+%F0%9F%9A%80" alt="Typing animation"/>
@@ -26,7 +26,7 @@
 
 ---
 
-## ✨ ¿Qué es Univia?
+## ✨ ¿Qué es Venus?
 
 Entrar a la universidad es fácil; **saber qué estudiar, en qué orden y con qué material** es lo difícil.
 
@@ -43,7 +43,7 @@ Entrar a la universidad es fácil; **saber qué estudiar, en qué orden y con qu
 
 ## 🎯 El problema y nuestra solución
 
-| 😵 Antes | 🌟 Con Univia |
+| 😵 Antes | 🌟 Con Venus |
 |---|---|
 | Sílabos en PDF dispersos | Ruta de aprendizaje semana a semana |
 | Exámenes viejos perdidos en chats y carpetas | Banco de exámenes centralizado |
