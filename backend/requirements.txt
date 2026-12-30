@@ -25,3 +25,5 @@ rapidfuzz>=3.5.0
 pdfplumber
 PyJWT>=2.8.0
 pandas>=2.0.0
+# pandas lo necesita para leer los .xlsx de la carga horaria.
+openpyxl>=3.1
