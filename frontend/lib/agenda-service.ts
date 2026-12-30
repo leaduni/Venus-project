@@ -274,6 +274,9 @@ export async function fetchCargaHoraria(ciclo: string = "2026-II"): Promise<Facu
   return mockFacultySchedules;
 }
 
+// Solo controla lo que se muestra: el permiso real lo valida el backend (agenda.py).
+export const ADMIN_HORARIOS_EMAIL = "alexandra.peralta.g@uni.pe";
+
 export async function uploadCargaHorariaExcel(file: File, ciclo: string = "2026-II"): Promise<{ ok: boolean; message: string }> {
   const formData = new FormData();
   formData.append('file', file);

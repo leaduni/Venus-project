@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 
+// Rockie (pestaña Cuaderno de cada curso) es el único sitio que Venus enmarca.
+// En desarrollo se suma NEXT_PUBLIC_ROCKIE_URL para probar una versión local.
+const origenesRockie = ["https://rockie.plus"];
+if (process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_ROCKIE_URL) {
+  origenesRockie.push(new URL(process.env.NEXT_PUBLIC_ROCKIE_URL).origin);
+}
+
 // Cabeceras de seguridad base para todas las respuestas.
 // CSP activa (no Report-Only): permite el propio origen, Supabase (API,
 // realtime wss y storage vía https), Google Fonts, Gemini y los scripts de
@@ -15,7 +22,9 @@ const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
+    // El micrófono se cede solo a Rockie, para dictar apuntes. `self` es
+    // obligatorio: un iframe no puede recibir un permiso que la página no tiene.
+    value: `camera=(), microphone=(self ${origenesRockie.map((o) => `"${o}"`).join(" ")}), geolocation=()`,
   },
   {
     key: "Content-Security-Policy",
@@ -28,6 +37,7 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://va.vercel-scripts.com https://vitals.vercel-insights.com http://localhost:* http://127.0.0.1:* https://api.leaduni.org https://univia-backend.onrender.com",
+      `frame-src ${origenesRockie.join(" ")}`,
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",

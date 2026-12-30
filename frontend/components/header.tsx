@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, Bell, User, LogOut, ShieldCheck } from "lucide-react"
+import { Menu, Bell, User, LogOut, ShieldCheck, Database } from "lucide-react"
 import { HeaderSearch } from "./header-search"
 import { Logo } from "./logo"
 import { cn } from "@/lib/utils"
@@ -23,6 +23,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { useAuth } from "@/components/providers/auth-context"
 import { GamificationWidget } from "@/components/gamificacion/gamification-widget"
 import { soyAdminDonaciones } from "@/lib/donaciones-service"
+import { ADMIN_HORARIOS_EMAIL } from "@/lib/agenda-service"
 
 interface HeaderProps {
   onMenuClick: () => void
@@ -242,6 +243,14 @@ export function Header({ onMenuClick }: HeaderProps) {
                   <Link href="/dashboard/admin/donaciones">
                     <ShieldCheck className="w-4 h-4 mr-2" />
                     Panel Admin
+                  </Link>
+                </DropdownMenuItem>
+              )}
+              {user?.email === ADMIN_HORARIOS_EMAIL && (
+                <DropdownMenuItem asChild className="cursor-pointer">
+                  <Link href="/admin-horarios">
+                    <Database className="w-4 h-4 mr-2" />
+                    Admin Horarios
                   </Link>
                 </DropdownMenuItem>
               )}

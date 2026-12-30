@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { LearningTimeline } from "./learning-path/timeline"
 import { ExamBank } from "./learning-path/exam-bank"
 import { EvaluacionIA } from "./learning-path/evaluacion-ia"
+import { CuadernoRockie } from "./learning-path/cuaderno-rockie"
 import { GradesHistoryCard } from "./gamificacion/grades-history-card"
 import { Sparkles, GraduationCap, Calendar, FileText, Target, Lock, CheckCircle2 } from "lucide-react"
 import { apiService } from "@/lib/api-service"
@@ -17,6 +18,7 @@ const TABS = [
   { key: "path", label: "Ruta de aprendizaje" },
   { key: "exams", label: "Banco de exámenes" },
   { key: "evaluacion", label: "Mis evaluaciones" },
+  { key: "cuaderno", label: "Cuaderno" },
 ]
 
 interface LearningPathProps {
@@ -26,6 +28,9 @@ interface LearningPathProps {
 export function LearningPath({ courseId }: LearningPathProps) {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState("path")
+  // El iframe de Rockie se carga al abrir la pestaña por primera vez y luego
+  // solo se oculta: desmontarlo cortaría lo que se esté escribiendo.
+  const [cuadernoAbierto, setCuadernoAbierto] = useState(false)
   const [data, setData] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -170,6 +175,9 @@ export function LearningPath({ courseId }: LearningPathProps) {
   const aiText = ai_insights?.[0]?.description
     || "Basado en tu desempeño actual, recomendamos reforzar los temas de la semana en curso."
 
+  // El cuaderno necesita el ancho completo para escribir cómodo.
+  const anchoCompleto = showingEvaluationResults || activeTab === "cuaderno"
+
   const handleStartEvaluation = (moduleTitle: string) => {
     setPreSelectedModulo(moduleTitle)
     setActiveTab("evaluacion")
@@ -297,16 +305,19 @@ export function LearningPath({ courseId }: LearningPathProps) {
       </div>}
 
       {/* 2-Column Layout */}
-      <div className={`grid grid-cols-1 gap-6 lg:gap-8 ${showingEvaluationResults ? "" : "lg:grid-cols-12"}`}>
+      <div className={`grid grid-cols-1 gap-6 lg:gap-8 ${anchoCompleto ? "" : "lg:grid-cols-12"}`}>
 
         {/* Left Column — Tabs + Content */}
-        <div className={showingEvaluationResults ? "min-w-0 space-y-6" : "min-w-0 lg:col-span-8 space-y-6"}>
+        <div className={anchoCompleto ? "min-w-0 space-y-6" : "min-w-0 lg:col-span-8 space-y-6"}>
           {/* Inline Tab Buttons */}
           <div className="flex items-center gap-1 border-b border-[#232045] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TABS.map((tab) => (
               <button
                 key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => {
+                  setActiveTab(tab.key)
+                  if (tab.key === "cuaderno") setCuadernoAbierto(true)
+                }}
                 className={`shrink-0 whitespace-nowrap px-3 sm:px-4 py-3 text-sm font-semibold transition-all border-b-2 -mb-[1px] ${
                   activeTab === tab.key
                     ? "text-[#ec4899] border-[#ec4899]"
@@ -353,10 +364,15 @@ export function LearningPath({ courseId }: LearningPathProps) {
               onEvaluacionFinalizada={handleEvaluacionFinalizada}
             />
           )}
+          {cuadernoAbierto && (
+            <div hidden={activeTab !== "cuaderno"}>
+              <CuadernoRockie codigo={curso.code} nombre={curso.name} />
+            </div>
+          )}
         </div>
 
         {/* Right Column — Widgets */}
-        {!showingEvaluationResults && <div className="min-w-0 lg:col-span-4 space-y-6">
+        {!anchoCompleto && <div className="min-w-0 lg:col-span-4 space-y-6">
 
           {/* AI Analysis Widget */}
           <div className="p-5 rounded-2xl bg-[#121124]/80 border border-[#232045] space-y-4">
