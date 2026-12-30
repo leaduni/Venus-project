@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { UploadCloud, FileSpreadsheet, Loader2, CheckCircle, AlertTriangle } from 'lucide-react'
-import { uploadCargaHorariaExcel } from '@/lib/agenda-service'
+import { ADMIN_HORARIOS_EMAIL, uploadCargaHorariaExcel } from '@/lib/agenda-service'
 import { useAuth } from '@/components/providers/auth-context'
 import { useRouter } from 'next/navigation'
 import { DashboardLayout } from '@/components/dashboard-layout'
@@ -19,13 +19,13 @@ export default function AdminHorariosPage() {
   
   useEffect(() => {
     if (!isLoading) {
-      if (!user || user.email !== 'alexandra.peralta.g@uni.pe') {
+      if (!user || user.email !== ADMIN_HORARIOS_EMAIL) {
         router.push('/')
       }
     }
   }, [user, isLoading, router])
 
-  if (isLoading || !user || user.email !== 'alexandra.peralta.g@uni.pe') {
+  if (isLoading || !user || user.email !== ADMIN_HORARIOS_EMAIL) {
     return (
       <DashboardLayout>
         <div className="min-h-[calc(100vh-8rem)] flex flex-col items-center justify-center p-6 font-sans">
